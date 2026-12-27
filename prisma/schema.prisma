@@ -1,0 +1,24 @@
+// Schema de Prisma 7.
+// - El "output" es OBLIGATORIO en Prisma 7: el cliente se genera en
+//   ../generated/prisma y se importa desde ahi (no desde "@prisma/client").
+// - La URL de la BD NO va aqui: va en prisma.config.ts (variable DATABASE_URL).
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================
+// MODELO DE EJEMPLO (generico, reemplazable)
+// Cambia el nombre "Ejemplo" y sus campos por los de tu proyecto
+// y borra el resto de archivos de ejemplo que no necesites.
+// ============================================================
+model Ejemplo {
+  id        Int      @id @default(autoincrement())
+  nombre    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,27 @@
+### Salud del servidor
+GET http://localhost:3000/
+
+### Obtener todos los ejemplos
+GET http://localhost:3000/ejemplos
+
+### Obtener un ejemplo por id
+GET http://localhost:3000/ejemplos/1
+
+### Crear un ejemplo
+POST http://localhost:3000/ejemplos
+Content-Type: application/json
+
+{
+  "nombre": "Mi primer ejemplo"
+}
+
+### Actualizar un ejemplo
+PUT http://localhost:3000/ejemplos/1
+Content-Type: application/json
+
+{
+  "nombre": "Nombre actualizado"
+}
+
+### Eliminar un ejemplo
+DELETE http://localhost:3000/ejemplos/1

@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    // Node + ESM: por esto los imports locales llevan extension ".js"
+    // aunque los archivos sean ".ts" (ej: "./routes/ejemplos.js").
+    "module": "nodenext",
+    "target": "esnext",
+    "types": ["node"],
+
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    "strict": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    "skipLibCheck": true
+  }
+}
