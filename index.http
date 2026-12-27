@@ -1,27 +1,135 @@
 ### Salud del servidor
-GET http://localhost:3000/
+GET http://localhost:3001/
 
-### Obtener todos los ejemplos
-GET http://localhost:3000/ejemplos
+### ============================================
+### ÁLBUMES
+### ============================================
 
-### Obtener un ejemplo por id
-GET http://localhost:3000/ejemplos/1
-
-### Crear un ejemplo
-POST http://localhost:3000/ejemplos
+### 1. Crear Álbum (obligatoria)
+POST http://localhost:3001/albumes
 Content-Type: application/json
 
 {
-  "nombre": "Mi primer ejemplo"
+  "titulo": "Random Access Memories",
+  "artista": "Daft Punk",
+  "anio": 2013
 }
 
-### Actualizar un ejemplo
-PUT http://localhost:3000/ejemplos/1
+### 2. Obtener Álbumes (obligatoria)
+GET http://localhost:3001/albumes
+
+### Obtener Álbumes con filtros, paginación y orden
+GET http://localhost:3001/albumes?titulo=Random&artista=Daft&anioMin=2000&anioMax=2020&buscar=Punk&pagina=1&limite=10&orden=anio&dir=desc&incluirCanciones=true
+
+### Obtener un Álbum por ID
+GET http://localhost:3001/albumes/1
+
+### Listar canciones de un Álbum específico
+GET http://localhost:3001/albumes/1/canciones
+
+### Actualizar un Álbum (PUT - completo)
+PUT http://localhost:3001/albumes/1
 Content-Type: application/json
 
 {
-  "nombre": "Nombre actualizado"
+  "titulo": "Random Access Memories (10th Anniversary)",
+  "artista": "Daft Punk",
+  "anio": 2023
 }
 
-### Eliminar un ejemplo
-DELETE http://localhost:3000/ejemplos/1
+### Actualizar un Álbum (PATCH - parcial)
+PATCH http://localhost:3001/albumes/1
+Content-Type: application/json
+
+{
+  "anio": 2014
+}
+
+### Eliminar un Álbum (borra en cascada sus canciones)
+DELETE http://localhost:3001/albumes/1
+
+
+### ============================================
+### CANCIONES
+### ============================================
+
+### Crear Canción
+POST http://localhost:3001/canciones
+Content-Type: application/json
+
+{
+  "titulo": "Get Lucky",
+  "duracion": 369,
+  "albumId": 1
+}
+
+### Obtener todas las Canciones
+GET http://localhost:3001/canciones
+
+### Obtener Canciones con filtros, paginación y orden
+GET http://localhost:3001/canciones?albumId=1&titulo=Lucky&duracionMin=180&duracionMax=400&buscar=Daft&pagina=1&limite=10&orden=duracion&dir=asc&incluirAlbum=true
+
+### Obtener una Canción por ID
+GET http://localhost:3001/canciones/1
+
+### Actualizar una Canción (PUT - completo)
+PUT http://localhost:3001/canciones/1
+Content-Type: application/json
+
+{
+  "titulo": "Get Lucky (Radio Edit)",
+  "duracion": 248,
+  "albumId": 1
+}
+
+### Actualizar una Canción (PATCH - parcial)
+PATCH http://localhost:3001/canciones/1
+Content-Type: application/json
+
+{
+  "duracion": 248
+}
+
+### Eliminar una Canción
+DELETE http://localhost:3001/canciones/1
+
+
+### ============================================
+### PRUEBAS DE VALIDACIÓN Y ERRORES
+### ============================================
+
+### Álbum con año fuera de rango (400)
+POST http://localhost:3001/albumes
+Content-Type: application/json
+
+{
+  "titulo": "Disco muy antiguo",
+  "artista": "Nadie",
+  "anio": 1850
+}
+
+### Álbum duplicado (409)
+POST http://localhost:3001/albumes
+Content-Type: application/json
+
+{
+  "titulo": "random access memories",
+  "artista": "daft punk",
+  "anio": 2013
+}
+
+### Canción con albumId inexistente (404)
+POST http://localhost:3001/canciones
+Content-Type: application/json
+
+{
+  "titulo": "Canción perdida",
+  "duracion": 200,
+  "albumId": 99999
+}
+
+### Álbum con ID inválido (400)
+GET http://localhost:3001/albumes/abc
+
+### Álbum inexistente (404)
+GET http://localhost:3001/albumes/99999

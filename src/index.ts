@@ -1,23 +1,21 @@
-// ============================================================
-// PUNTO DE ENTRADA DEL SERVIDOR
-// Para agregar una entidad nueva: crea su ruta e importala aqui.
-// ============================================================
 import express from "express";
-import ejemplosRouter from "./routes/ejemplos.js";
+import albumRoutes from "./routes/albumes.js";
+import cancionRoutes from "./routes/canciones.js";
+import "dotenv/config";
+
+const PORT = Number(process.env.PORT) || 3001;
 
 const app = express();
-const PORT = process.env.PORT ?? 3000;
 
 app.use(express.json());
 
-// Ruta de salud: sirve para comprobar que el servidor arranco.
 app.get("/", (req, res) => {
-  res.json({ ok: true, mensaje: "Servidor activo." });
+  res.json({ success: true, message: "Servidor activo" });
 });
 
-// Rutas de la API (una por entidad)
-app.use("/ejemplos", ejemplosRouter);
+app.use("/albumes", albumRoutes);
+app.use("/canciones", cancionRoutes);
 
 app.listen(PORT, () => {
-  console.log(`Servidor activo en el puerto: ${PORT}`);
+  console.log(`// (≧▽≦) ♡ SERVIDOR ACTIVO EN EL PUERTO: ${PORT} ♡...`);
 });
