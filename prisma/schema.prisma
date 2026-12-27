@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Album {
+  id        Int       @id @default(autoincrement())
+  titulo    String
+  artista   String
+  anio      Int
+  canciones Cancion[]
+}
+
+model Cancion {
+  id       Int    @id @default(autoincrement())
+  titulo   String
+  duracion Int // Duración en segundos
+  albumId  Int
+  album    Album  @relation(fields: [albumId], references: [id], onDelete: Cascade)
+}
